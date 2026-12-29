@@ -42,4 +42,22 @@ class BooksDao extends DatabaseAccessor<AppDatabase> with _$BooksDaoMixin {
   Future<int> insertBook(BooksTableCompanion entry) async {
     return into(booksTable).insert(entry);
   }
+
+  Future<bool> updateBook(BooksTableCompanion entry) async {
+    return update(booksTable).replace(entry);
+  }
+
+  Future<bool> updateBookChapter(BooksTableCompanion entry, int value) async {
+    final dbEntry =
+        await (select(booksTable)..where((table) {
+              return table.id.equals(entry.id.value);
+            }))
+            .getSingle();
+    return update(booksTable).replace(
+      entry.copyWith(
+        chapter: Value(dbEntry.chapter + value),
+        chapterSuffix: const Value(''),
+      ),
+    );
+  }
 }

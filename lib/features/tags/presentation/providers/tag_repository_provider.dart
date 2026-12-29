@@ -8,4 +8,4 @@ part 'tag_repository_provider.g.dart';
 
 @Riverpod(keepAlive: true)
 TagRepository tagRepository(Ref ref) =>
-    TagRepositoryImpl(ref.read(tagsDaoProvider));
+    TagRepositoryImpl(ref.watch(tagsDaoProvider));

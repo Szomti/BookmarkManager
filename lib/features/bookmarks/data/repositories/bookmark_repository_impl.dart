@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:logging/logging.dart';
 
 import '../../../../core/database/app_database.dart';
+import '../../domain/entities/book.dart';
 import '../../domain/entities/bookmark.dart';
 import '../../domain/entities/books.dart';
 import '../../domain/repositories/bookmark_repository.dart';
@@ -29,7 +30,7 @@ final class BookmarkRepositoryImpl extends BookmarkRepository {
         updatedAt: now,
       ),
     );
-    log.info('Created Book "$name" ID[$insertedId]');
+    log.info('Created Book ID[$insertedId] "$name"');
     return insertedId;
   }
 
@@ -39,4 +40,28 @@ final class BookmarkRepositoryImpl extends BookmarkRepository {
       (entries) => Books(entries.map((BookWithTags entry) => entry.toEntity())),
     );
   }
+
+  @override
+  Future<bool> updateBook(Book book) async {
+    final updated = await dao.updateBook(book.toRow().toCompanion(false));
+    log.info('Updated Book ID[${book.id}] "${book.name}"');
+    return updated;
+  }
+
+  Future<bool> _updateBookChapter(Book book, int value) async {
+    final updated = await dao.updateBookChapter(
+      book.toRow().toCompanion(false),
+      value,
+    );
+    log.info(
+      'Updated Book\'s Chapter (${value > 0 ? '+' : ''}$value) ID[${book.id}] "${book.name}"',
+    );
+    return updated;
+  }
+
+  @override
+  Future<bool> decrementChapter(Book book) => _updateBookChapter(book, -1);
+
+  @override
+  Future<bool> incrementChapter(Book book) => _updateBookChapter(book, 1);
 }

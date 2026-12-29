@@ -8,4 +8,4 @@ part 'bookmark_repository_provider.g.dart';
 
 @Riverpod(keepAlive: true)
 BookmarkRepository bookmarkRepository(Ref ref) =>
-    BookmarkRepositoryImpl(ref.read(booksDaoProvider));
+    BookmarkRepositoryImpl(ref.watch(booksDaoProvider));

@@ -9,6 +9,8 @@ final class Bookmark with _$Bookmark {
   final String chapterSuffix;
   final int? page;
 
+  String get chapterDisplay => '$chapter$chapterSuffix';
+
   const Bookmark({
     required this.chapter,
     required this.chapterSuffix,

@@ -2,8 +2,10 @@ import 'package:logging/logging.dart';
 
 import '../../../../core/database/app_database.dart';
 import '../../domain/entities/tag_style.dart';
+import '../../domain/entities/tags.dart';
 import '../../domain/repositories/tag_repository.dart';
 import '../dao/tags_dao.dart';
+import '../mappers/tag_mapper.dart';
 
 final class TagRepositoryImpl extends TagRepository {
   final Logger log = Logger('TagRepositoryImpl');
@@ -23,5 +25,11 @@ final class TagRepositoryImpl extends TagRepository {
     );
     log.info('Created Tag "$label" ID[$insertedId]');
     return insertedId;
+  }
+
+  @override
+  Stream<Tags> watchTags() {
+    final tags = tagsDao.watchTags();
+    return tags.map((list) => Tags(list.map((tag) => tag.toEntity())));
   }
 }

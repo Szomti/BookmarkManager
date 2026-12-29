@@ -17,7 +17,8 @@ class LabelTextFormField extends ConsumerWidget {
       onChanged: (String value) =>
           ref.read(newTagLabelProvider.notifier).changeLabel(value),
       validator: (String? value) {
-        if (value != null && value.isNotEmpty) return null;
+        final text = value?.trim() ?? '';
+        if (text.isNotEmpty) return null;
         return 'Field required';
       },
       decoration: InputDecoration(

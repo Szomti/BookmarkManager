@@ -11,7 +11,7 @@ part 'new_tag_style_provider.g.dart';
 class NewTagStyle extends _$NewTagStyle {
   @override
   TagStyle build() {
-    final defaultStyle = ref.read(tagStyleBuiltInPresetsProvider).elementAt(0);
+    final defaultStyle = ref.watch(tagStyleBuiltInPresetsProvider).elementAt(0);
     return TagStyle(
       borderColor: defaultStyle.borderColor,
       backgroundColor: defaultStyle.backgroundColor,

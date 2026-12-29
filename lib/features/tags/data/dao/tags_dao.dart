@@ -12,4 +12,8 @@ class TagsDao extends DatabaseAccessor<AppDatabase> with _$TagsDaoMixin {
   Future<int> insertTag(TagsTableCompanion entry) async {
     return into(tagsTable).insert(entry);
   }
+
+  Stream<List<TagRow>> watchTags() {
+    return select(tagsTable).watch();
+  }
 }

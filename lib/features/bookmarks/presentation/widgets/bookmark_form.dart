@@ -77,8 +77,8 @@ class _BookmarkFormState extends ConsumerState<BookmarkForm> {
     final page = int.tryParse(_pageController.text);
     if (chapter == null) return;
     await ref.read(addBookmarkProvider.notifier).addBookmark((
-      name: _nameController.text,
-      website: _websiteController.text,
+      name: _nameController.text.trim(),
+      website: _websiteController.text.trim(),
       bookmark: Bookmark(
         chapter: chapter,
         chapterSuffix: _chapterSuffixController.text,

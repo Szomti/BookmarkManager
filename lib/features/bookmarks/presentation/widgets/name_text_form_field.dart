@@ -24,7 +24,8 @@ class NameTextFormField extends StatelessWidget {
         ),
       ),
       validator: (String? value) {
-        if (value != null && value.isNotEmpty) return null;
+        final text = value?.trim() ?? '';
+        if (text.isNotEmpty) return null;
         return 'Field required';
       },
     );

@@ -66,7 +66,7 @@ class _TagFormState extends ConsumerState<TagForm> {
     if (formState == null || !formState.validate()) return;
     await ref
         .read(addTagProvider.notifier)
-        .addTag(_labelController.text, ref.read(newTagStyleProvider));
+        .addTag(_labelController.text.trim(), ref.read(newTagStyleProvider));
     if (mounted) context.pop();
   }
 }
