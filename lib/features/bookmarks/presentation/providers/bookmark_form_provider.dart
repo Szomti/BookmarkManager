@@ -1,14 +1,15 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../domain/entities/book.dart';
 import '../../domain/entities/bookmark.dart';
 import 'bookmark_repository_provider.dart';
 
-part 'add_bookmark_provider.g.dart';
+part 'bookmark_form_provider.g.dart';
 
 typedef BookData = ({String name, String website, Bookmark bookmark});
 
 @riverpod
-class AddBookmark extends _$AddBookmark {
+class BookmarkForm extends _$BookmarkForm {
   @override
   Future<void> build() async {}
 
@@ -18,6 +19,15 @@ class AddBookmark extends _$AddBookmark {
       await ref
           .read(bookmarkRepositoryProvider)
           .addBook(book.name, book.website, book.bookmark);
+    });
+  }
+
+  Future<void> updateBookmark(Book book) async {
+    state = const AsyncValue.loading();
+    state = await AsyncValue.guard(() async {
+      await ref
+          .read(bookmarkRepositoryProvider)
+          .updateBook(book);
     });
   }
 }

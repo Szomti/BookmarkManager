@@ -3,11 +3,14 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../bookmarks.dart';
+import '../../domain/entities/book.dart';
 import '../../domain/entities/bookmark.dart';
-import '../providers/add_bookmark_provider.dart';
+import '../providers/bookmark_form_provider.dart';
 
 class BookmarkForm extends ConsumerStatefulWidget {
-  const BookmarkForm({super.key});
+  final Book? book;
+
+  const BookmarkForm({this.book, super.key});
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _BookmarkFormState();
@@ -15,11 +18,19 @@ class BookmarkForm extends ConsumerStatefulWidget {
 
 class _BookmarkFormState extends ConsumerState<BookmarkForm> {
   final _formKey = GlobalKey<FormState>();
-  final _nameController = TextEditingController();
-  final _websiteController = TextEditingController();
-  final _chapterController = TextEditingController();
-  final _chapterSuffixController = TextEditingController();
-  final _pageController = TextEditingController();
+  late final _nameController = TextEditingController(text: widget.book?.name);
+  late final _websiteController = TextEditingController(
+    text: widget.book?.website,
+  );
+  late final _chapterController = TextEditingController(
+    text: '${widget.book?.bookmark.chapter ?? ''}',
+  );
+  late final _chapterSuffixController = TextEditingController(
+    text: widget.book?.bookmark.chapterSuffix,
+  );
+  late final _pageController = TextEditingController(
+    text: '${widget.book?.bookmark.page ?? ''}',
+  );
 
   @override
   void dispose() {
@@ -59,7 +70,7 @@ class _BookmarkFormState extends ConsumerState<BookmarkForm> {
             ),
           ),
           BookmarkFormActions(
-            onSave: ref.watch(addBookmarkProvider.select((s) => s.isLoading))
+            onSave: ref.watch(bookmarkFormProvider.select((s) => s.isLoading))
                 ? null
                 : save,
           ),
@@ -70,13 +81,41 @@ class _BookmarkFormState extends ConsumerState<BookmarkForm> {
   }
 
   Future<void> save() async {
-    if (ref.read(addBookmarkProvider).isLoading) return;
+    if (ref.read(bookmarkFormProvider).isLoading) {
+      return;
+    }
     final state = _formKey.currentState;
     if (state == null || !state.validate()) return;
     final chapter = int.tryParse(_chapterController.text);
     final page = int.tryParse(_pageController.text);
     if (chapter == null) return;
-    await ref.read(addBookmarkProvider.notifier).addBookmark((
+    final book = widget.book;
+    if (book != null) {
+      await _update(book, chapter, page);
+    } else {
+      await _add(chapter, page);
+    }
+    if (mounted) context.pop();
+  }
+
+  Future<void> _update(Book book, int chapter, int? page) async {
+    await ref
+        .read(bookmarkFormProvider.notifier)
+        .updateBookmark(
+          book.copyWith(
+            name: _nameController.text.trim(),
+            website: _websiteController.text.trim(),
+            bookmark: Bookmark(
+              chapter: chapter,
+              chapterSuffix: _chapterSuffixController.text,
+              page: page,
+            ),
+          ),
+        );
+  }
+
+  Future<void> _add(int chapter, int? page) async {
+    await ref.read(bookmarkFormProvider.notifier).addBookmark((
       name: _nameController.text.trim(),
       website: _websiteController.text.trim(),
       bookmark: Bookmark(
@@ -85,6 +124,5 @@ class _BookmarkFormState extends ConsumerState<BookmarkForm> {
         page: page,
       ),
     ));
-    if (mounted) context.pop();
   }
 }

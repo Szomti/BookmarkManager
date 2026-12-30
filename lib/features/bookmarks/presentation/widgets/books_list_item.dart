@@ -20,7 +20,7 @@ class BooksListItem extends StatelessWidget {
           padding: _padding,
           child: Column(
             children: [
-              BookTitle(book.name),
+              BookTitle(book),
               WebsiteCopyField(book.website),
               ChapterEditableDisplay(book),
             ],

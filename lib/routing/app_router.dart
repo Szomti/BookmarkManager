@@ -32,6 +32,12 @@ final appRouter = GoRouter(
                   path: 'form',
                   builder: (_, _) => const BookmarkFormPage(),
                 ),
+                GoRoute(
+                  path: ':id/edit',
+                  builder: (_, state) => BookmarkFormPage(
+                    bookId: int.parse(state.pathParameters['id']!),
+                  ),
+                ),
               ],
             ),
           ],

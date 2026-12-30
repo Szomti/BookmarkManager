@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../bookmarks.dart';
-import '../providers/dummy_books_list_provider.dart';
 
 class BooksList extends ConsumerWidget {
   const BooksList({super.key});

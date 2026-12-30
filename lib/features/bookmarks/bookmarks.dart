@@ -1,12 +1,16 @@
 export 'presentation/pages/bookmark_form_page.dart';
 export 'presentation/pages/bookmarks_page.dart';
+export 'presentation/providers/book_provider.dart';
+export 'presentation/providers/bookmark_repository_provider.dart';
 export 'presentation/providers/books_list_provider.dart';
+export 'presentation/providers/dummy_books_list_provider.dart';
 export 'presentation/widgets/book_title.dart';
 export 'presentation/widgets/bookmark_form.dart';
 export 'presentation/widgets/bookmark_form_actions.dart';
 export 'presentation/widgets/books_list.dart';
 export 'presentation/widgets/books_list_builder.dart';
 export 'presentation/widgets/books_list_item.dart';
+export 'presentation/widgets/books_list_item_menu_button.dart';
 export 'presentation/widgets/chapter_editable_display.dart';
 export 'presentation/widgets/chapter_suffix_text_form_field.dart';
 export 'presentation/widgets/chapter_text_form_field.dart';

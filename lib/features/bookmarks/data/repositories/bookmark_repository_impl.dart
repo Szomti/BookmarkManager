@@ -43,7 +43,9 @@ final class BookmarkRepositoryImpl extends BookmarkRepository {
 
   @override
   Future<bool> updateBook(Book book) async {
-    final updated = await dao.updateBook(book.toRow().toCompanion(false));
+    final updated = await dao.updateBook(
+      book.copyWith(updatedAt: DateTime.timestamp()).toRow().toCompanion(false),
+    );
     log.info('Updated Book ID[${book.id}] "${book.name}"');
     return updated;
   }

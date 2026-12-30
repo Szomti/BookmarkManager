@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
-class BookTitle extends StatefulWidget {
-  final String title;
+import '../../bookmarks.dart';
+import '../../domain/entities/book.dart';
 
-  const BookTitle(this.title, {super.key});
+class BookTitle extends StatefulWidget {
+  final Book book;
+
+  const BookTitle(this.book, {super.key});
 
   @override
   State<StatefulWidget> createState() => _BookTitleState();
@@ -11,6 +14,7 @@ class BookTitle extends StatefulWidget {
 
 class _BookTitleState extends State<BookTitle> {
   static const _margin = EdgeInsets.only(bottom: 8.0);
+  static const _textPadding = EdgeInsets.symmetric(horizontal: 8.0);
   final _focusNode = FocusNode();
 
   @override
@@ -26,21 +30,25 @@ class _BookTitleState extends State<BookTitle> {
       child: Row(
         mainAxisAlignment: .center,
         children: [
-          Flexible(
-            child: TapRegion(
-              groupId: _focusNode,
-              onTapOutside: (_) {
-                if (_focusNode.hasFocus) _focusNode.unfocus();
-              },
-              child: SelectionArea(
-                focusNode: _focusNode,
-                child: Text(
-                  widget.title,
-                  style: Theme.of(context).textTheme.titleMedium,
+          Expanded(
+            child: Padding(
+              padding: _textPadding,
+              child: TapRegion(
+                groupId: _focusNode,
+                onTapOutside: (_) {
+                  if (_focusNode.hasFocus) _focusNode.unfocus();
+                },
+                child: SelectionArea(
+                  focusNode: _focusNode,
+                  child: Text(
+                    widget.book.name,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                 ),
               ),
             ),
           ),
+          BooksListItemMenuButton(widget.book),
         ],
       ),
     );
